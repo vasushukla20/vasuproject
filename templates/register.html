@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Create Parent Account{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-character">🐻</div>
+        <h1>Create a Parent Account</h1>
+        <p>Parent details are used only to save the child's learning progress.</p>
+
+        <form method="post">
+            <label>Parent Name</label>
+            <input type="text" name="parent_name" maxlength="100" required>
+
+            <label>Parent Mobile Number</label>
+            <input type="tel" name="phone" maxlength="20" inputmode="numeric" required>
+
+            <label>Child Name</label>
+            <input type="text" name="child_name" maxlength="100" required>
+
+            <label>Create Passcode</label>
+            <input type="password" name="passcode" minlength="4" required>
+
+            <button class="primary-btn full-width" type="submit">Create Account</button>
+        </form>
+
+        <p class="privacy-note">Store only necessary parent information. Do not collect the child's phone number, address, school or precise location.</p>
+    </div>
+</section>
+{% endblock %}

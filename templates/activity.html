@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Interactive Activity{% endblock %}
+{% block content %}
+<section class="game-shell">
+    <div class="game-top">
+        <a class="back-link" href="{{ url_for('dashboard') }}">← Back</a>
+        <h1 id="activityTitle"></h1>
+        <div class="score-box">⭐ <span id="score">0</span></div>
+    </div>
+
+    <div class="game-card">
+        <div class="game-character" id="gameCharacter">🐰</div>
+        <h2 id="question">Loading...</h2>
+        <div id="visualArea" class="visual-area"></div>
+        <div id="answerArea" class="answer-area"></div>
+        <p id="feedback" class="feedback"></p>
+        <button class="music-btn" onclick="repeatQuestion()">🔊 Hear Again</button>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.ACTIVITY_NAME = "{{ activity }}";
+</script>
+<script src="{{ url_for('static', filename='js/activity.js') }}"></script>
+{% endblock %}

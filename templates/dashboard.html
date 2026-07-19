@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Learning Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <span class="badge">Hello, {{ child_name }}!</span>
+        <h1>Choose a Learning Adventure</h1>
+        <p>Complete activities and collect stars.</p>
+    </div>
+    <div class="dashboard-mascot" onclick="cheer()">🦊</div>
+</section>
+
+<section class="activity-grid">
+    {% set activities = [
+        ('alphabet', '🔤', 'Alphabet', 'Tap and learn letters'),
+        ('numbers', '🔢', 'Numbers', 'Count from 1 to 10'),
+        ('colors', '🎨', 'Colors', 'Match colorful cards'),
+        ('shapes', '🔺', 'Shapes', 'Discover fun shapes'),
+        ('candies', '🍬', 'Candy Count', 'Count and collect candies')
+    ] %}
+
+    {% for key, icon, title, description in activities %}
+    <a class="activity-card" href="{{ url_for('activity', activity_name=key) }}">
+        <div class="activity-icon">{{ icon }}</div>
+        <h3>{{ title }}</h3>
+        <p>{{ description }}</p>
+        <div class="progress-track">
+            <div class="progress-fill" style="width: {{ progress[key] }}%"></div>
+        </div>
+        <small>{{ progress[key] }}% complete</small>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

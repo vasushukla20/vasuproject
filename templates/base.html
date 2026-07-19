@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VASUPROJECT{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="sky-decor cloud cloud-one">☁️</div>
+    <div class="sky-decor cloud cloud-two">☁️</div>
+
+    <nav class="topbar">
+        <a class="brand" href="{{ url_for('home') }}">🌈 VASUPROJECT</a>
+        <div>
+            {% if session.get("user_id") %}
+                <a href="{{ url_for('dashboard') }}">Learning Home</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Parent Login</a>
+                <a class="small-btn" href="{{ url_for('register') }}">Create Account</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-box">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Made for little learners with parent supervision.
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

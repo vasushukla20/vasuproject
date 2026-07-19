@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}VASUPROJECT{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="badge">Learning through play</span>
+        <h1>Explore, Tap, Listen and Learn!</h1>
+        <p>A colorful learning world for children aged 3–4, with letters, numbers, colors, shapes and candy games.</p>
+        <div class="hero-actions">
+            <a class="primary-btn" href="{{ url_for('register') }}">Start Learning 🍭</a>
+            <button class="music-btn" onclick="playWelcomeTune()">Play Welcome Music 🎵</button>
+        </div>
+    </div>
+
+    <div class="mascot-stage">
+        <div class="mascot" onclick="mascotHello(this)">🦁</div>
+        <div class="speech-bubble" id="mascotSpeech">Tap me!</div>
+        <div class="floating-candy candy-a">🍬</div>
+        <div class="floating-candy candy-b">🍭</div>
+        <div class="floating-candy candy-c">🧁</div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card"><span>🔤</span><h3>Alphabet Fun</h3><p>Tap letters and hear their sounds.</p></article>
+    <article class="feature-card"><span>🔢</span><h3>Number Play</h3><p>Count cheerful objects and candies.</p></article>
+    <article class="feature-card"><span>🎨</span><h3>Colors</h3><p>Match names with bright colors.</p></article>
+    <article class="feature-card"><span>⭐</span><h3>Shapes</h3><p>Recognize circles, squares and stars.</p></article>
+</section>
+{% endblock %}

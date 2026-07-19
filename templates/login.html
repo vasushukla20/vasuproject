@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Parent Login{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-character">🐼</div>
+        <h1>Welcome Back</h1>
+        <form method="post">
+            <label>Parent Mobile Number</label>
+            <input type="tel" name="phone" required>
+
+            <label>Passcode</label>
+            <input type="password" name="passcode" required>
+
+            <button class="primary-btn full-width" type="submit">Open Learning World</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
