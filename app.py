@@ -45,7 +45,16 @@ engine_options: dict = {"pool_pre_ping": True}
 if using_postgres and os.getenv("VERCEL"):
     engine_options["poolclass"] = NullPool
 
-app = Flask(__name__)
+instance_directory = (
+    "/tmp/vasuproject-instance"
+    if os.getenv("VERCEL")
+    else None
+)
+
+app = Flask(
+    __name__,
+    instance_path=instance_directory,
+)
 app.config.update(
     SECRET_KEY=os.getenv("SECRET_KEY", "local-only-change-this-secret"),
     SQLALCHEMY_DATABASE_URI=database_url,
